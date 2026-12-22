@@ -49,7 +49,27 @@ soundtrack, and action cues. The GIF is a silent preview.
 
 ## Quick Start
 
-Clone or download this repository and run the installer from the source folder.
+Pick one way to add the server, then connect Figma with the three steps below.
+
+**npm (any MCP client, Node 20+).** For Claude Code:
+
+```bash
+claude mcp add figma-local -- npx -y figma-agent-bridge-mcp
+```
+
+For Cursor and other clients that use a JSON configuration:
+
+```json
+{ "mcpServers": { "figma-local": { "command": "npx", "args": ["-y", "figma-agent-bridge-mcp"] } } }
+```
+
+**Claude Desktop, one click.** Download `figma-agent-bridge-x.y.z.mcpb` from the
+[releases](https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases) and open it.
+
+With either of these, get the Figma plugin by [downloading this repository](https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/archive/refs/heads/main.zip)
+and unzipping it. In step 1, select `plugin/manifest.json`.
+
+**Installer (no Node needed).** It also adds the `figma-local` skill. Clone or download this repository and run the installer from the source folder.
 The bootstrap downloads and verifies its own Node runtime. You don't need an
 existing Node installation, an npm install, or a Figma API key.
 
@@ -62,16 +82,9 @@ Choose `codex`, `claude-code`, `claude-desktop` (Windows/macOS), or `both`
 (Codex and Claude Code). The bootstrap installs a verified Node runtime and
 registers the bridge with the selected client.
 
-**Claude Desktop in one click:** download `figma-agent-bridge-x.y.z.mcpb` from the
-[latest release](https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases)
-and open it. Claude Desktop installs the MCP server and uses its own Node. Then do
-steps 1 and 2 below with `plugin/manifest.json` from this repository's source code.
+### Connect Figma (once)
 
-**Any MCP client with Node 20+:** run the [npm package](https://www.npmjs.com/package/figma-agent-bridge-mcp)
-as a stdio server, for example `claude mcp add figma-local -- npx -y figma-agent-bridge-mcp`.
-Then do steps 1 and 2 below.
-
-1. Open a design in **Figma Desktop** on Windows or macOS. Choose **Plugins → Development → Import plugin from manifest** and select the manifest path printed by setup.
+1. Open a design in **Figma Desktop** on Windows or macOS. Choose **Plugins → Development → Import plugin from manifest** and select the manifest: the path printed by the installer, or `plugin/manifest.json` from the download.
 2. Run **Figma Agent Bridge (Local)**, choose **Pair this computer**, and approve the connection in your browser.
 3. Restart or reload your AI client, leave the plugin open, and ask it to run `figma_status`. Check that it reports the file and page you intend to use.
 
