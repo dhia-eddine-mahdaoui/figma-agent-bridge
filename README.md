@@ -60,6 +60,11 @@ Choose `codex`, `claude-code`, `claude-desktop` (Windows/macOS), or `both`
 (Codex and Claude Code). The bootstrap installs a verified Node runtime and
 registers the bridge with the selected client.
 
+**Claude Desktop in one click:** download `figma-agent-bridge-x.y.z.mcpb` from the
+[latest release](https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases)
+and open it. Claude Desktop installs the MCP server and uses its own Node. Then do
+steps 1 and 2 below with `plugin/manifest.json` from this repository's source code.
+
 1. Open a design in **Figma Desktop** on Windows or macOS. Choose **Plugins → Development → Import plugin from manifest** and select the manifest path printed by setup.
 2. Run **Figma Agent Bridge (Local)**, choose **Pair this computer**, and approve the connection in your browser.
 3. Restart or reload your AI client, leave the plugin open, and ask it to run `figma_status`. Check that it reports the file and page you intend to use.

@@ -1,10 +1,10 @@
 {
   "product": "figma-local-bridge",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "files": [
     {
       "path": "package.json",
-      "sha256": "10de090fb46c353c6bd844f1f0d575fc4c184eea4009056c3dc5048a9be1ecbe"
+      "sha256": "0f79048ee9b7bd50c4fe0f86953dc1ccc0f48ab389bbad7d9e6fb1dde563ca17"
     },
     {
       "path": "LICENSE",
@@ -12,7 +12,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "744312fc9bfa597638ead4af86ebed61fcba6013a152ecd6d165f79486758b2d"
+      "sha256": "5dbb973cacfb0c1e0f5a905bcd104315f1e1035f77cdd94e9d8ed9e6e5ba7992"
     },
     {
       "path": "SECURITY.md",
@@ -128,7 +128,7 @@
     },
     {
       "path": "contracts.mjs",
-      "sha256": "dd9ae5be6a713d3fe22ab6481140fbf0cdf9619f29c2c6328001a94cb80c1bbd"
+      "sha256": "c0ab35d530be3a4d3238cd8542b93b4b6eb8de63e8ee98104cd253ff9c82a8e1"
     },
     {
       "path": "call.mjs",
@@ -224,7 +224,7 @@
     },
     {
       "path": "test/install-agent.test.mjs",
-      "sha256": "981d6cfed61d34e2b36da5f61cb51d4762813ca6de8ac2ad4429b000d0f6aef5"
+      "sha256": "4c08286ae18ea9c68c968c8e2c665440bea4c9d1877a9f32bcb3cfddd352712c"
     },
     {
       "path": "test/extraction.test.mjs",
