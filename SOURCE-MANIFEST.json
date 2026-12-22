@@ -12,7 +12,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5dbb973cacfb0c1e0f5a905bcd104315f1e1035f77cdd94e9d8ed9e6e5ba7992"
+      "sha256": "29bbb57bbeea5911c8b94cd3244eb998d47c863b3208d2f91d8880cc92af5ccc"
     },
     {
       "path": "SECURITY.md",
@@ -104,7 +104,7 @@
     },
     {
       "path": "runtime.mjs",
-      "sha256": "0fac1ddf2c852a873d7e83e72afd1797624cf480f923b9da52f6a13a0f63801b"
+      "sha256": "ad39c5299d52254d516a0b3be5bb6444916c676b173be6a34ea31318dd102dca"
     },
     {
       "path": "pairing.mjs",
@@ -204,7 +204,7 @@
     },
     {
       "path": "test/runtime.test.mjs",
-      "sha256": "cb710c667d18322fd98b4e92a4f0122a720e2c74ca47d4aaf6e2a58cd4b98985"
+      "sha256": "1ac433fefbcca2b7f36ba11689def8f3a03271c7bca43298df7a08f637645c1c"
     },
     {
       "path": "test/setup.test.mjs",

@@ -14,7 +14,7 @@ test('AI calls start a detached broker, concurrent starts converge and credentia
   const cwd=fileURLToPath(new URL('../',import.meta.url));
   const env={...process.env,FIGMA_BRIDGE_DATA_DIR:directory,FIGMA_BRIDGE_PORT:String(port)};
   const pids=new Set();
-  t.after(async()=>{for(const pid of pids) {try{process.kill(pid);}catch{}} await rm(directory,{recursive:true,force:true});});
+  t.after(async()=>{for(const pid of pids) {try{process.kill(pid);}catch{}} await rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:100});});
   const run=()=>new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,['call.mjs'],{cwd,env,stdio:['ignore','pipe','pipe']}); let stdout='',stderr='';
     child.stdout.on('data',c=>stdout+=c);child.stderr.on('data',c=>stderr+=c);child.on('error',reject);
