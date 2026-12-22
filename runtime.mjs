@@ -5,6 +5,9 @@ import { resolve } from 'node:path';
 import { ROOT, DATA, CREDENTIAL_FILE, SESSION_FILE, URL_BASE } from './paths.mjs';
 import {loopbackUrl,compatibleHealth} from './connection.mjs';
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+// Windows reports EPERM (or EACCES) for mkdir while another process is still
+// deleting a directory of the same name. Treat that like EEXIST: the lock is busy.
+const lockBusy = error => error.code === 'EEXIST' || (process.platform === 'win32' && (error.code === 'EPERM' || error.code === 'EACCES'));
 export async function credentials() {
   await mkdir(DATA,{ recursive:true, mode:0o700 });
   try {
@@ -44,7 +47,7 @@ async function reapStaleLock(lock) {
   try {
     await mkdir(recoveryLock);
   } catch (error) {
-    if (error.code === 'EEXIST') return false;
+    if (lockBusy(error)) return false;
     throw error;
   }
   try {
@@ -89,8 +92,8 @@ async function start() {
   let owner = false;
   try { await mkdir(lock); owner=true; await writeFile(resolve(lock,'owner.json'),JSON.stringify({pid:process.pid,at:Date.now()})); }
   catch (error) {
-    if (error.code !== 'EEXIST') throw error;
-    if (await reapStaleLock(lock)) return start();
+    if (!lockBusy(error)) throw error;
+    if (error.code === 'EEXIST' && await reapStaleLock(lock)) return start();
   }
   try {
     if (owner && !(await refreshHealth())) {
