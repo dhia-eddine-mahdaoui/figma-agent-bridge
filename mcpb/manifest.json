@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "figma-agent-bridge",
+  "display_name": "Figma Agent Bridge",
+  "version": "0.4.1",
+  "description": "Let your AI assistant inspect, edit and export native Figma designs through Figma Desktop, with no API key.",
+  "long_description": "Figma Agent Bridge connects a local AI assistant to the design open in Figma Desktop. It reads outlines, layout, text, styles and variables in small pages, creates and edits native editable layers (text, frames, Auto Layout, components), and exports PNG previews or SVG/PNG assets. Everything runs on your computer: a loopback companion that needs a one-time pairing approval, and a Figma development plugin. Import plugin/manifest.json from the repository into Figma Desktop (Plugins > Development > Import plugin from manifest), run it, and choose Pair this computer.",
+  "author": { "name": "Dhia Eddine Mahdaoui", "url": "https://github.com/dhia-eddine-mahdaoui" },
+  "repository": { "type": "git", "url": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge" },
+  "homepage": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge",
+  "documentation": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/blob/main/USAGE.md",
+  "support": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/issues",
+  "license": "MIT",
+  "keywords": ["figma", "design", "ui", "auto-layout", "export"],
+  "server": {
+    "type": "node",
+    "entry_point": "mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/mcp.mjs"],
+      "env": { "FIGMA_BRIDGE_DATA_DIR": "${HOME}/.figma-local-bridge/state" }
+    }
+  },
+  "tools": [
+    { "name": "figma_status", "description": "Confirm the connection and the active file and page." },
+    { "name": "figma_outline", "description": "Browse the sections of the current page." },
+    { "name": "figma_find", "description": "Find nodes and local components by name or type." },
+    { "name": "figma_inspect", "description": "Read layout, styles and components for one section." },
+    { "name": "figma_text", "description": "Read complete text content, optionally with styling." },
+    { "name": "figma_tokens", "description": "Resolve design variables for a node and mode." },
+    { "name": "figma_library", "description": "Discover fonts, local variables and text styles." },
+    { "name": "figma_schema", "description": "Get the argument schema for an editing operation." },
+    { "name": "figma_edit", "description": "Create or modify native, editable layers." },
+    { "name": "figma_asset", "description": "Save one node or image fill as a local SVG or PNG file." },
+    { "name": "figma_export", "description": "Return a PNG preview of a node for visual review." }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin"], "runtimes": { "node": ">=20.0.0" } }
+}

@@ -84,7 +84,7 @@ test('a clean managed source upgrade preserves pairing, unrelated client prefere
   const note=join(installed.installDir,'custom-note.txt');await writeFile(note,'preserve');
   const configPath=join(options.home,'.claude.json'),config=JSON.parse(await readFile(configPath));config.preference='keep';await writeFile(configPath,JSON.stringify(config));
   const updated=await installAgent(options);assert.ok(updated.plannedChanges.some(file=>file.path.endsWith('package.json')));
-  assert.equal(JSON.parse(await readFile(join(installed.installDir,'package.json'))).version,'0.4.0');
+  assert.equal(JSON.parse(await readFile(join(installed.installDir,'package.json'))).version,'0.4.1');
   assert.equal(JSON.parse(await readFile(configPath)).preference,'keep');assert.equal(await readFile(note,'utf8'),'preserve');
   assert.equal(JSON.parse(await readFile(join(state,'credentials.json'))).token,'saved-user-pairing-fixture');
   assert.equal((await installAgent(options)).plannedChanges.length,0);

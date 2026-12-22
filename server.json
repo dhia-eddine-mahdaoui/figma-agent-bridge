@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dhia-eddine-mahdaoui/figma-agent-bridge",
+  "title": "Figma Agent Bridge",
+  "description": "Inspect, edit and export native Figma designs in Figma Desktop from your AI assistant. No API key.",
+  "repository": { "url": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge", "source": "github" },
+  "version": "0.4.1",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases/download/v0.4.1/figma-agent-bridge-0.4.1.mcpb",
+      "fileSha256": "5e6c66a7d111a633759dc2135db18a1c44c75bb302f1e984240ce0180d7d5d2f",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
