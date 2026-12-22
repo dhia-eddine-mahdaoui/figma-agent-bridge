@@ -28,8 +28,8 @@ jobs:
           tar xzf "$F" mcp-publisher
       - name: Check the bundle matches server.json
         run: |
-          URL=$(jq -r '.packages[0].identifier' server.json)
-          WANT=$(jq -r '.packages[0].fileSha256' server.json)
+          URL=$(jq -r '.packages[] | select(.registryType=="mcpb") | .identifier' server.json)
+          WANT=$(jq -r '.packages[] | select(.registryType=="mcpb") | .fileSha256' server.json)
           GOT=$(curl -fsSL "$URL" | sha256sum | cut -d' ' -f1)
           [ "$GOT" = "$WANT" ] || { echo "sha256 of $URL is $GOT, server.json says $WANT"; exit 1; }
       - run: ./mcp-publisher login github-oidc

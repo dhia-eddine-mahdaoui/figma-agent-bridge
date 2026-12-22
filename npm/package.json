@@ -1,0 +1,16 @@
+{
+  "name": "figma-agent-bridge-mcp",
+  "version": "0.4.2",
+  "description": "MCP server that lets your AI assistant inspect, edit and export native designs in Figma Desktop. No Figma API key.",
+  "mcpName": "io.github.dhia-eddine-mahdaoui/figma-agent-bridge",
+  "type": "module",
+  "bin": { "figma-agent-bridge-mcp": "figma-agent-bridge-mcp.mjs" },
+  "files": ["figma-agent-bridge-mcp.mjs", "mcp.mjs", "server.mjs", "client.mjs", "runtime.mjs", "connection.mjs", "pairing.mjs", "paths.mjs", "contracts.mjs", "assets.mjs", "plugin/", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["mcp", "mcp-server", "figma", "design", "auto-layout", "ai"],
+  "repository": { "type": "git", "url": "git+https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge.git" },
+  "homepage": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge",
+  "bugs": "https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/issues",
+  "author": "Dhia Eddine Mahdaoui",
+  "license": "MIT"
+}

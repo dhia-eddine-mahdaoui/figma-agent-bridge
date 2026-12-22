@@ -1,0 +1,5 @@
+*.mjs
+!figma-agent-bridge-mcp.mjs
+plugin/
+LICENSE
+*.tgz
