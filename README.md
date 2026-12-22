@@ -9,6 +9,7 @@
 <p align="center">
   <a href="../../actions/workflows/check.yml"><img alt="Build status" src="../../actions/workflows/check.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge"><img alt="Figma Agent Bridge on Glama" src="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge/badges/score.svg"></a>
 </p>
 
 <p align="center">
