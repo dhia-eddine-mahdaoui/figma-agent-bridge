@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "figma-agent-bridge",
   "display_name": "Figma Agent Bridge",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Let your AI assistant inspect, edit and export native Figma designs through Figma Desktop, with no API key.",
   "long_description": "Figma Agent Bridge connects a local AI assistant to the design open in Figma Desktop. It reads outlines, layout, text, styles and variables in small pages, creates and edits native editable layers (text, frames, Auto Layout, components), and exports PNG previews or SVG/PNG assets. Everything runs on your computer: a loopback companion that needs a one-time pairing approval, and a Figma development plugin. Import plugin/manifest.json from the repository into Figma Desktop (Plugins > Development > Import plugin from manifest), run it, and choose Pair this computer.",
   "author": { "name": "Dhia Eddine Mahdaoui", "url": "https://github.com/dhia-eddine-mahdaoui" },

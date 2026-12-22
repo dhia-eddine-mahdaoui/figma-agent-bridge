@@ -1,10 +1,10 @@
 {
   "product": "figma-local-bridge",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "files": [
     {
       "path": "package.json",
-      "sha256": "0f79048ee9b7bd50c4fe0f86953dc1ccc0f48ab389bbad7d9e6fb1dde563ca17"
+      "sha256": "34d80c4f63fae500d514f3b5ace7f3d06ad6f5bc83f6cc56ee6c8bcbe4918f73"
     },
     {
       "path": "LICENSE",
@@ -224,7 +224,7 @@
     },
     {
       "path": "test/install-agent.test.mjs",
-      "sha256": "4c08286ae18ea9c68c968c8e2c665440bea4c9d1877a9f32bcb3cfddd352712c"
+      "sha256": "06cfc5289cb551ed7623dd51f610b990dc624a0c830bba179033397ce90a104b"
     },
     {
       "path": "test/extraction.test.mjs",
