@@ -9,6 +9,7 @@
 <p align="center">
   <a href="../../actions/workflows/check.yml"><img alt="Build status" src="../../actions/workflows/check.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="https://www.npmjs.com/package/figma-agent-bridge-mcp"><img alt="npm" src="https://img.shields.io/npm/v/figma-agent-bridge-mcp?style=flat-square&label=npm"></a>
   <a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge"><img alt="Figma Agent Bridge on Glama" src="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge/badges/score.svg"></a>
 </p>
 
@@ -65,6 +66,10 @@ registers the bridge with the selected client.
 [latest release](https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases)
 and open it. Claude Desktop installs the MCP server and uses its own Node. Then do
 steps 1 and 2 below with `plugin/manifest.json` from this repository's source code.
+
+**Any MCP client with Node 20+:** run the [npm package](https://www.npmjs.com/package/figma-agent-bridge-mcp)
+as a stdio server, for example `claude mcp add figma-local -- npx -y figma-agent-bridge-mcp`.
+Then do steps 1 and 2 below.
 
 1. Open a design in **Figma Desktop** on Windows or macOS. Choose **Plugins → Development → Import plugin from manifest** and select the manifest path printed by setup.
 2. Run **Figma Agent Bridge (Local)**, choose **Pair this computer**, and approve the connection in your browser.

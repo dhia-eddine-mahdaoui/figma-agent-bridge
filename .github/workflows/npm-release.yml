@@ -1,0 +1,48 @@
+# On a version tag (v0.4.2, ...): copy the runtime into npm/, smoke-test it and publish
+# figma-agent-bridge-mcp to npm with provenance (skipped if that version is already on npm).
+# Then run the MCP Registry workflow by hand. npm/package.json, package.json and the tag
+# must carry the same version. npm uses trusted publishing (npmjs.com >
+# figma-agent-bridge-mcp > Settings > Trusted publisher: this repository,
+# workflow npm-release.yml, environment npm).
+name: npm release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/figma-agent-bridge-mcp
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the versions agree
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          for f in package.json npm/package.json; do
+            [ "$(jq -r .version $f)" = "$V" ] || { echo "$f is not $V"; exit 1; }
+          done
+      - name: Copy the runtime into the package
+        run: |
+          cp mcp.mjs server.mjs client.mjs runtime.mjs connection.mjs pairing.mjs paths.mjs contracts.mjs assets.mjs LICENSE npm/
+          mkdir -p npm/plugin && cp plugin/* npm/plugin/
+      - name: Smoke test
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | FIGMA_BRIDGE_DATA_DIR=$RUNNER_TEMP/fab timeout 20 node npm/figma-agent-bridge-mcp.mjs | grep -q figma_status
+      - run: npm install -g npm@11
+      - name: Publish unless this version is already on npm
+        working-directory: npm
+        run: |
+          V=$(jq -r .version package.json)
+          if npm view "figma-agent-bridge-mcp@$V" version >/dev/null 2>&1; then echo "figma-agent-bridge-mcp@$V is already on npm"; exit 0; fi
+          npm publish --provenance --access public
